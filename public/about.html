@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Women Legal Rights Chatbot</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <h3>WLR Chat</h3>
+      <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+    </div>
+    <nav class="nav">
+      <a href="home.html" class="nav-item" id="navHome"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="chat.html" class="nav-item" id="navChat"><i class="fas fa-comments"></i><span>Chat</span></a>
+      <a href="about.html" class="nav-item active" id="navAbout"><i class="fas fa-info-circle"></i><span>About</span></a>
+      <a href="legal-rights.html" class="nav-item" id="navLegal"><i class="fas fa-gavel"></i><span>Legal Rights</span></a>
+      <a href="history.html" class="nav-item" id="navHistory"><i class="fas fa-history"></i><span>History</span></a>
+      <a href="help.html" class="nav-item" id="navHelp"><i class="fas fa-life-ring"></i><span>Help / Support</span></a>
+      <a href="settings.html" class="nav-item" id="navSettings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      <button class="nav-item" id="navTheme" onclick="toggleTheme()"><i class="fas fa-adjust"></i><span>Toggle Theme</span></button>
+      <button class="nav-item" id="navLogout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+
+    <!-- ABOUT PAGE CONTENT -->
+    <div class="page-container" id="aboutPage">
+      <div class="page-header">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <h1>About Us</h1>
+        <div class="top-buttons">
+          <button id="profileBtnAbout" class="profile-avatar" onclick="showProfileModal()">
+            <img id="profileAvatarImgAbout" src="" alt="Profile" style="display: none;">
+            <span id="profileAvatarTextAbout">👤</span>
+          </button>
+        </div>
+      </div>
+      <div class="page-content">
+        <!-- About Hero -->
+        <div class="about-hero">
+          <div class="about-hero-content">
+            <h2>Empowering Women Through Legal Knowledge</h2>
+            <p>Our mission is to provide accessible, accurate, and comprehensive legal information to women worldwide. We believe that knowledge is power, and understanding your rights is the first step toward justice and equality.</p>
+            <div class="version-info">Version 1.0.0</div>
+          </div>
+          <div class="about-hero-image">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+        </div>
+
+        <!-- About Sections -->
+        <div class="about-sections">
+          <div class="about-section">
+            <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+            <p>To democratize access to legal information and empower women with the knowledge they need to protect their rights, make informed decisions, and advocate for themselves in legal matters.</p>
+          </div>
+
+          <div class="about-section">
+            <h3><i class="fas fa-star"></i> Our Features</h3>
+            <div class="features-grid">
+              <div class="feature-item">
+                <i class="fas fa-brain"></i>
+                <div>
+                  <h4>AI-Powered Assistance</h4>
+                  <p>Get instant answers to your legal questions with our advanced chatbot technology.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                  <h4>Comprehensive Coverage</h4>
+                  <p>Access information on various legal topics including family law, employment rights, and more.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                  <h4>24/7 Availability</h4>
+                  <p>Get help whenever you need it, day or night, with our always-on support system.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-users"></i>
+                <div>
+                  <h4>Community Support</h4>
+                  <p>Connect with others and access resources from legal aid organizations worldwide.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-section">
+            <h3><i class="fas fa-exclamation-triangle"></i> Important Disclaimer</h3>
+            <div class="disclaimer-box">
+              <p><strong>Legal Disclaimer:</strong> This chatbot provides general legal information and is not a substitute for professional legal advice. Laws vary by jurisdiction and can change over time. Always consult with a qualified attorney for advice specific to your situation.</p>
+              <p>For legal emergencies, contact emergency services or legal aid organizations in your area immediately.</p>
+            </div>
+          </div>
+
+          <div class="about-section">
+            <h3><i class="fas fa-envelope"></i> Contact Information</h3>
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>support@womenslegalrights.org</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-globe"></i>
+                <span>www.womenslegalrights.org</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Global - Available Worldwide</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- PROFILE MODAL -->
+  <div id="profileModal" class="modal">
+    <div class="modal-content profile-modal">
+      <div class="modal-header profile-modal-header">
+        <h3>Edit Profile</h3>
+        <button class="modal-close" onclick="closeProfileModal()">×</button>
+      </div>
+      <div class="modal-body profile-modal-body">
+        <form id="profileForm">
+          <div class="profile-picture-section">
+            <div class="profile-picture-controls">
+              <div class="profile-preview">
+                <img id="profilePreviewImg" src="" alt="Profile Preview" style="display: none;">
+                <span id="profilePreviewPlaceholder">👤</span>
+              </div>
+              <div class="profile-upload-controls">
+                <button type="button" class="profile-upload-btn" onclick="document.getElementById('profileImageInput').click()">
+                  <i class="fas fa-upload"></i> Upload Photo
+                </button>
+                <input type="file" id="profileImageInput" accept="image/*" style="display: none;">
+                <button type="button" class="profile-remove-btn" onclick="removeProfilePicture()">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profileName">Full Name</label>
+              <input type="text" id="profileName" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+              <label for="profileEmail">Email</label>
+              <input type="email" id="profileEmail" placeholder="Enter your email">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profilePhone">Phone Number</label>
+              <input type="tel" id="profilePhone" placeholder="Enter your phone number">
+            </div>
+            <div class="form-group">
+              <label for="profileLocation">Location</label>
+              <input type="text" id="profileLocation" placeholder="City, State/Country">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="profileBio">Bio</label>
+            <textarea id="profileBio" rows="3" placeholder="Tell us about yourself..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer profile-modal-footer">
+        <button class="profile-save-btn" onclick="saveProfile()">Save Changes</button>
+        <button class="profile-cancel-btn" onclick="closeProfileModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

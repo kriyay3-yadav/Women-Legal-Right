@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women Legal Rights Chatbot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN SECTION -->
+  <div id="loginPage" class="form-container">
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <a href="#" onclick="showSection('signupPage')">Sign up</a></p>
+    <p><a href="#" onclick="showSection('forgotPage')">Forgot Password?</a></p>
+  </div>
+
+  <!-- SIGNUP SECTION -->
+  <div id="signupPage" class="form-container" style="display: none;">
+    <h2>Sign Up</h2>
+    <input type="text" id="signupName" placeholder="Full Name" required>
+    <input type="email" id="signupEmail" placeholder="Email" required>
+    <input type="password" id="signupPassword" placeholder="Password" required>
+    <button onclick="signup()">Sign Up</button>
+    <p>Already have an account? <a href="#" onclick="showSection('loginPage')">Login</a></p>
+  </div>
+
+  <!-- FORGOT PASSWORD SECTION -->
+  <div id="forgotPage" class="form-container" style="display: none;">
+    <h2>Forgot Password</h2>
+    <input type="email" id="forgotEmail" placeholder="Enter your email" required>
+    <button onclick="forgotPassword()">Send Reset Link</button>
+    <p><a href="#" onclick="showSection('loginPage')">Back to Login</a></p>
+  </div>
+
+
+  <!-- DASHBOARD LAYOUT -->
+  <div class="dashboard-layout" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-brand">WLR Chat</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-link active"><span class="nav-icon">💬</span><span class="nav-text">Chat</span></a>
+        <a href="#" class="nav-link"><span class="nav-icon">⚖️</span><span class="nav-text">Legal Rights</span></a>
+        <a href="#" class="nav-link"><span class="nav-icon">🕘</span><span class="nav-text">History</span></a>
+        <a href="#" class="nav-link"><span class="nav-icon">❓</span><span class="nav-text">Help</span></a>
+        <a href="#" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Settings</span></a>
+        <button class="logout-btn" onclick="showSection('loginPage')">Logout</button>
+      </nav>
+    </aside>
+    <div class="main-wrapper">
+      <header class="navbar">
+        <div class="navbar-title">Women Legal Rights Chatbot</div>
+        <div class="navbar-profile">
+          <button id="themeBtn" class="theme-btn" title="Toggle theme">🌓</button>
+          <button id="profileBtn" class="profile-btn" title="Profile">👤</button>
+        </div>
+      </header>
+      <main class="main-content">
+        <div id="chatBox" class="chat-box"></div>
+        <div class="input-area">
+          <input type="text" id="userInput" placeholder="Ask about your rights..." onkeypress="if(event.key==='Enter') sendMessage()">
+          <button onclick="sendMessage()">Send</button>
+          <button id="voiceBtn" onclick="toggleVoiceTyping()">🎤 Voice</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="modal-close" id="closeProfileBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="profileForm">
+          <div class="profile-row">
+            <div class="profile-preview">
+              <img id="profilePreviewImg" src="" alt="Profile Preview" style="display:none">
+              <div id="profileInitials" class="profile-initials">👤</div>
+            </div>
+            <div class="profile-upload">
+              <label class="file-btn">Change Photo
+                <input type="file" id="profileImageInput" accept="image/*" style="display:none">
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label>First Name<input type="text" id="profileFirstName"></label>
+            <label>Last Name<input type="text" id="profileLastName"></label>
+            <label>Username<input type="text" id="profileUsername"></label>
+            <label>Contact<input type="text" id="profileContact"></label>
+            <label>Location<input type="text" id="profileLocation"></label>
+            <label>Gender
+              <select id="profileGender">
+                <option value="">Prefer not to say</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="non-binary">Non-binary</option>
+              </select>
+            </label>
+            <label class="full">Bio<textarea id="profileBio" rows="3"></textarea></label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="saveProfileBtn" class="primary">Save</button>
+            <button type="button" id="cancelProfileBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</html>
+

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Rights - Women Legal Rights Chatbot</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <h3>WLR Chat</h3>
+      <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+    </div>
+    <nav class="nav">
+      <a href="home.html" class="nav-item" id="navHome"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="chat.html" class="nav-item" id="navChat"><i class="fas fa-comments"></i><span>Chat</span></a>
+      <a href="about.html" class="nav-item" id="navAbout"><i class="fas fa-info-circle"></i><span>About</span></a>
+      <a href="legal-rights.html" class="nav-item active" id="navLegal"><i class="fas fa-gavel"></i><span>Legal Rights</span></a>
+      <a href="history.html" class="nav-item" id="navHistory"><i class="fas fa-history"></i><span>History</span></a>
+      <a href="help.html" class="nav-item" id="navHelp"><i class="fas fa-life-ring"></i><span>Help / Support</span></a>
+      <a href="settings.html" class="nav-item" id="navSettings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      <button class="nav-item" id="navTheme" onclick="toggleTheme()"><i class="fas fa-adjust"></i><span>Toggle Theme</span></button>
+      <button class="nav-item" id="navLogout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+
+    <!-- LEGAL RIGHTS PAGE CONTENT -->
+    <div class="page-container" id="legalPage">
+      <div class="page-header">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <h1>Legal Rights Information</h1>
+        <div class="top-buttons">
+          <button id="profileBtnLegal" class="profile-avatar" onclick="showProfileModal()">
+            <img id="profileAvatarImgLegal" src="" alt="Profile" style="display: none;">
+            <span id="profileAvatarTextLegal">👤</span>
+          </button>
+        </div>
+      </div>
+      <div class="page-content">
+        <!-- Legal Intro -->
+        <div class="legal-intro">
+          <h2>Understanding Your Legal Rights</h2>
+          <p>Knowledge of your legal rights is essential for protection and empowerment. Below you'll find information about key areas of women's legal rights, organized by category.</p>
+        </div>
+
+        <!-- Legal Categories -->
+        <div class="legal-categories">
+          <div class="legal-category">
+            <div class="category-header">
+              <i class="fas fa-home"></i>
+              <h3>Family Law</h3>
+              <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="category-content">
+              <p>Family law covers relationships, marriage, divorce, and child-related matters:</p>
+              <ul>
+                <li>Equal rights in marriage and divorce proceedings</li>
+                <li>Fair child custody and support arrangements</li>
+                <li>Protection from domestic violence within the family</li>
+                <li>Rights to property division and alimony</li>
+                <li>Adoption and guardianship rights</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="legal-category">
+            <div class="category-header">
+              <i class="fas fa-briefcase"></i>
+              <h3>Workplace Rights</h3>
+              <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="category-content">
+              <p>Protection against discrimination and unfair treatment at work:</p>
+              <ul>
+                <li>Equal pay for equal work</li>
+                <li>Maternity and parental leave rights</li>
+                <li>Protection from sexual harassment</li>
+                <li>Accommodation for pregnancy and childcare</li>
+                <li>Anti-discrimination laws and policies</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="legal-category">
+            <div class="category-header">
+              <i class="fas fa-shield-alt"></i>
+              <h3>Domestic Violence</h3>
+              <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="category-content">
+              <p>Legal protections against domestic abuse and violence:</p>
+              <ul>
+                <li>Protection orders and restraining orders</li>
+                <li>Emergency shelter and support services</li>
+                <li>Criminal prosecution of abusers</li>
+                <li>Custody rights in abusive situations</li>
+                <li>Financial protection and support</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="legal-category">
+            <div class="category-header">
+              <i class="fas fa-heart"></i>
+              <h3>Reproductive Rights</h3>
+              <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="category-content">
+              <p>Rights related to healthcare, family planning, and bodily autonomy:</p>
+              <ul>
+                <li>Access to contraception and family planning</li>
+                <li>Right to make healthcare decisions</li>
+                <li>Protection from forced medical procedures</li>
+                <li>Privacy rights in medical matters</li>
+                <li>Access to abortion services where legal</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="legal-category">
+            <div class="category-header">
+              <i class="fas fa-graduation-cap"></i>
+              <h3>Education Rights</h3>
+              <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="category-content">
+              <p>Educational rights for women include:</p>
+              <ul>
+                <li>Equal access to education at all levels</li>
+                <li>Protection from gender-based discrimination</li>
+                <li>Title IX protections against harassment</li>
+                <li>Access to STEM and leadership programs</li>
+                <li>Protection from pregnancy discrimination</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="legal-category">
+            <div class="category-header">
+              <i class="fas fa-gavel"></i>
+              <h3>Criminal Justice</h3>
+              <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="category-content">
+              <p>When involved in the criminal justice system:</p>
+              <ul>
+                <li>Right to fair trial and due process</li>
+                <li>Protection from gender bias</li>
+                <li>Access to legal representation</li>
+                <li>Victim rights and support services</li>
+                <li>Protection from wrongful conviction</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legal Resources -->
+        <div class="legal-resources">
+          <h3>Emergency Resources</h3>
+          <div class="resource-cards">
+            <div class="resource-card">
+              <i class="fas fa-phone"></i>
+              <h4>National Domestic Violence Hotline</h4>
+              <p>1-800-799-7233 (SAFE)</p>
+              <small>24/7 confidential support</small>
+            </div>
+            <div class="resource-card">
+              <i class="fas fa-building"></i>
+              <h4>Legal Aid Organizations</h4>
+              <p>Free legal assistance</p>
+              <small>Contact your local legal aid society</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- PROFILE MODAL -->
+  <div id="profileModal" class="modal">
+    <div class="modal-content profile-modal">
+      <div class="modal-header profile-modal-header">
+        <h3>Edit Profile</h3>
+        <button class="modal-close" onclick="closeProfileModal()">×</button>
+      </div>
+      <div class="modal-body profile-modal-body">
+        <form id="profileForm">
+          <div class="profile-picture-section">
+            <div class="profile-picture-controls">
+              <div class="profile-preview">
+                <img id="profilePreviewImg" src="" alt="Profile Preview" style="display: none;">
+                <span id="profilePreviewPlaceholder">👤</span>
+              </div>
+              <div class="profile-upload-controls">
+                <button type="button" class="profile-upload-btn" onclick="document.getElementById('profileImageInput').click()">
+                  <i class="fas fa-upload"></i> Upload Photo
+                </button>
+                <input type="file" id="profileImageInput" accept="image/*" style="display: none;">
+                <button type="button" class="profile-remove-btn" onclick="removeProfilePicture()">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profileName">Full Name</label>
+              <input type="text" id="profileName" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+              <label for="profileEmail">Email</label>
+              <input type="email" id="profileEmail" placeholder="Enter your email">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="profilePhone">Phone Number</label>
+              <input type="tel" id="profilePhone" placeholder="Enter your phone number">
+            </div>
+            <div class="form-group">
+              <label for="profileLocation">Location</label>
+              <input type="text" id="profileLocation" placeholder="City, State/Country">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="profileBio">Bio</label>
+            <textarea id="profileBio" rows="3" placeholder="Tell us about yourself..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer profile-modal-footer">
+        <button class="profile-save-btn" onclick="saveProfile()">Save Changes</button>
+        <button class="profile-cancel-btn" onclick="closeProfileModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reset Password | Women Legal Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="form-container">
+    <h2>Reset Your Password</h2>
+
+    <input type="password" id="newPassword" placeholder="Enter new password" required />
+    <input type="password" id="confirmPassword" placeholder="Confirm password" required />
+    <button onclick="resetPassword()">Reset Password</button>
+
+    <p><a href="index.html">Back to Login</a></p>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:5000";
+
+    // URL se email & token nikal lo
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get("email");
+    const token = params.get("token");
+
+    async function resetPassword() {
+      const newPassword = document.getElementById("newPassword").value.trim();
+      const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+      if (!newPassword || !confirmPassword) {
+        alert("Please fill all fields!");
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/reset-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, token, newPassword }),
+        });
+
+        const data = await res.json();
+        alert(data.message || data.error);
+        if (data.message) {
+          window.location.href = "index.html";
+        }
+      } catch (err) {
+        console.error("Reset error:", err);
+        alert("⚠️ Server error while resetting password");
+      }
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
